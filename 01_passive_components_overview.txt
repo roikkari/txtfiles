@@ -1,0 +1,144 @@
+PASSIVE ELECTRICAL COMPONENTS: AN OVERVIEW
+===========================================
+Source: Technical reference compiled from engineering resources
+Topic: Resistors, Capacitors, Inductors — Fundamentals
+
+---
+
+INTRODUCTION
+------------
+Electronic devices are broadly divided into two categories: passive and active. Passive
+components — resistors, capacitors, and inductors — cannot control current by means of
+another electrical signal, nor can they supply energy on their own. Active components,
+such as transistors and diodes, exhibit nonlinear responses to voltage and current.
+
+Despite their simplicity, passive components form the backbone of virtually every
+electronic circuit. Mastering their properties allows engineers to design circuits that
+manage power, filter signals, and enable communication systems.
+
+---
+
+RESISTORS
+---------
+A resistor is a passive two-terminal electrical device that resists the flow of electric
+current. It is one of the most fundamental and common components in electronics. When
+current flows through a resistor, electrical energy is converted into heat — a process
+called resistive dissipation.
+
+Key characteristics:
+  - Resistance is measured in Ohms (Ω)
+  - Voltage across a resistor is directly proportional to current (Ohm's Law: V = IR)
+  - Resistors do NOT store energy; they only dissipate it
+
+Common uses:
+  - Limiting current in a circuit
+  - Setting voltage levels (voltage dividers)
+  - Adjusting signal levels
+  - Biasing active components such as transistors
+
+Types of resistors:
+  - Fixed resistors (carbon composition, metal film, wire-wound)
+  - Variable resistors: potentiometers (3-terminal) and rheostats (2-terminal)
+  - Thermistors: resistance changes with temperature
+  - Photoresistors (LDRs): resistance changes with light intensity
+
+Color coding is a standard method used to identify resistance values on fixed resistors.
+
+---
+
+CAPACITORS
+----------
+A capacitor is a passive two-terminal component that stores electrical energy in the form
+of an electric field. It consists of two conductive plates separated by an insulating
+material called a dielectric.
+
+Key characteristics:
+  - Capacitance is measured in Farads (F); practical values are typically in µF, nF, or pF
+  - A capacitor blocks DC but allows AC to pass
+  - If voltage across a capacitor is constant, no current flows (acts as open circuit for DC)
+  - Energy stored: E = ½CV²
+
+Common uses:
+  - Filtering and smoothing power supply voltages
+  - Coupling and decoupling signals between circuit stages
+  - Timing circuits (with resistors in RC networks)
+  - Energy storage in flash circuits and power supplies
+  - Tuning resonant circuits (with inductors)
+
+Types of capacitors:
+  - Ceramic: small, cheap, good for high-frequency applications
+  - Electrolytic (aluminum/tantalum): high capacitance, polarized — must be installed
+    in the correct direction
+  - Polyester/film: non-polarized, stable
+  - Mica: high precision, low loss
+
+Polarized capacitors (electrolytic and tantalum) have a positive and negative terminal and
+must not be installed backwards; doing so can cause failure or explosion.
+
+---
+
+INDUCTORS
+---------
+An inductor (also called a coil or choke) is a passive two-terminal component that stores
+energy in the form of a magnetic field when electric current passes through it. It typically
+consists of a wire wound into a coil, sometimes around a magnetic core (iron, ferrite, or
+air).
+
+Key characteristics:
+  - Inductance is measured in Henries (H)
+  - An inductor opposes changes in current (self-inductance)
+  - Energy stored: E = ½LI²
+  - Impedance increases with frequency (opposite behavior to capacitors)
+
+Common uses:
+  - Filtering high-frequency noise (used as a "choke")
+  - Energy storage in switching power supplies
+  - Signal filtering (LC and RL filter circuits)
+  - Tuning circuits in radios and transceivers
+  - Transformers (two coupled inductors)
+
+Because inductors are bulky compared to resistors and capacitors, they are often replaced
+by capacitors in integrated circuits (ICs), where 3D coils are extremely difficult to
+fabricate on 2D silicon substrates.
+
+---
+
+SYMMETRY BETWEEN CAPACITORS AND INDUCTORS
+------------------------------------------
+There is a mathematical symmetry between capacitors and inductors:
+  - A capacitor stores energy as an electric field; it smooths voltage variations.
+  - An inductor stores energy as a magnetic field; it smooths current variations.
+  - Combining both in LC circuits creates resonant (oscillating) circuits that can
+    filter or generate nearly any desired frequency.
+
+---
+
+PASSIVE vs ACTIVE: SUMMARY TABLE
+----------------------------------
+Component     | Type    | Stores Energy? | Dissipates? | Controls Current?
+--------------|---------|----------------|-------------|-------------------
+Resistor      | Passive | No             | Yes (heat)  | No
+Capacitor     | Passive | Yes (E-field)  | No (ideal)  | No
+Inductor      | Passive | Yes (B-field)  | No (ideal)  | No
+Diode         | Active  | No             | Slightly    | Yes (one direction)
+Transistor    | Active  | No             | Slightly    | Yes (amplify/switch)
+
+---
+
+PACKAGING AND STANDARDS
+------------------------
+Passive components are available in two mounting formats:
+  1. Through-hole: leads are inserted through drilled holes in a PCB; easier to handle
+  2. Surface Mount Technology (SMT): components are placed directly on the surface of
+     a PCB; enables miniaturization and automated assembly
+
+SMT passive components are identified by standardized size codes such as:
+  0402 (1.0 mm × 0.5 mm), 0603 (1.6 mm × 0.8 mm), 0805 (2.0 mm × 1.25 mm),
+  1210 (3.2 mm × 2.5 mm)
+
+Each component is identified by a Manufacturer Part Number (MPN) and comes with a
+datasheet that specifies its electrical characteristics, tolerances, and operating limits.
+
+---
+
+END OF DOCUMENT

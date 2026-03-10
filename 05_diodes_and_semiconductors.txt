@@ -1,0 +1,175 @@
+DIODES AND SEMICONDUCTOR FUNDAMENTALS
+======================================
+Topic: PN junctions, diode types, operation, and applications
+
+---
+
+SEMICONDUCTOR BASICS
+---------------------
+A semiconductor is a material that conducts electricity under some conditions but not
+others. Silicon (Si) is the most widely used semiconductor material; germanium (Ge)
+is another.
+
+Semiconductors are characterized by their resistivity, which falls between conductors
+(like copper) and insulators (like glass). Crucially, their conductivity can be
+precisely controlled by adding specific impurities in a process called DOPING.
+
+N-type semiconductor:
+  - Doped with pentavalent atoms (e.g., phosphorus, arsenic)
+  - Has an excess of free electrons (negative charge carriers)
+
+P-type semiconductor:
+  - Doped with trivalent atoms (e.g., boron, aluminum)
+  - Has an excess of "holes" — the absence of electrons — which behave as
+    positive charge carriers
+
+---
+
+THE PN JUNCTION
+----------------
+When P-type and N-type materials are joined, a PN junction is formed. Electrons
+from the N side and holes from the P side diffuse across the boundary and recombine.
+This creates a carrier-free region called the DEPLETION LAYER.
+
+The charged ions left behind in the depletion layer create a built-in electric
+field that opposes further diffusion, establishing an equilibrium.
+
+Forward bias (P connected to +, N connected to −):
+  - External voltage narrows the depletion layer
+  - Carriers can cross the junction; current flows
+  - For silicon: forward voltage drop is approximately 0.6–0.7 V
+
+Reverse bias (P connected to −, N connected to +):
+  - External voltage widens the depletion layer
+  - Very little current flows (only small leakage current)
+  - The diode effectively blocks current
+
+---
+
+THE SEMICONDUCTOR DIODE
+------------------------
+A diode is a two-terminal device built from a single PN junction. It acts as a
+one-way valve for electric current.
+
+Terminals:
+  - Anode (+): the P-type side; positive terminal
+  - Cathode (−): the N-type side; negative terminal
+
+Characteristic behavior:
+  - Forward biased (anode > cathode): diode conducts with ~0.6–0.7 V drop (silicon)
+  - Reverse biased (cathode > anode): diode blocks current (up to breakdown voltage)
+
+The I-V characteristic curve is highly nonlinear — a hallmark of active semiconductor
+devices.
+
+---
+
+TYPES OF DIODES
+----------------
+
+1. RECTIFIER DIODE (General purpose)
+   - Converts AC to DC in power supplies
+   - Common types: 1N4001–1N4007 (rated 50–1000V, 1A)
+   - Used in bridge rectifiers for full-wave rectification
+
+2. ZENER DIODE
+   - Designed to operate in controlled reverse breakdown (Zener region)
+   - Maintains a stable reference voltage (Vz) even as current varies
+   - Used in voltage regulation, over-voltage protection, reference circuits
+   - Symbol has bent cathode line (Z shape)
+
+3. SCHOTTKY DIODE
+   - Metal-semiconductor junction (no P-type material)
+   - Very low forward voltage drop: ~0.2–0.4 V (vs 0.6–0.7 V for silicon)
+   - Very fast switching; low reverse recovery time
+   - Used in high-speed switching circuits, SMPS rectifiers, signal detectors
+
+4. LIGHT EMITTING DIODE (LED)
+   - Releases photons as electrons recombine with holes at the junction
+   - Forward voltage: 1.8–3.5 V depending on color (red is lowest, blue/UV highest)
+   - Used in displays, indicators, lighting, optical communications
+   - Colors achieved by using different semiconductor materials:
+       Red: GaAsP, Orange: GaAsP, Yellow: AlInGaP, Green: AlGaP or InGaN,
+       Blue/UV: InGaN, White: blue LED + phosphor coating
+
+5. PHOTODIODE
+   - Reverse of an LED: generates current when struck by photons
+   - Used in light sensors, solar cells, optical fiber receivers
+   - Operated in reverse bias for fast response (photoconductive mode) or
+     zero bias for precise light measurement (photovoltaic mode)
+
+6. PIN DIODE
+   - Has an intrinsic (undoped) layer between P and N regions
+   - Suitable as a fast switch or variable attenuator at RF frequencies
+   - Used in RF attenuators, switches, and limiters
+
+7. VARACTOR (VARICAP) DIODE
+   - Junction capacitance varies with reverse bias voltage
+   - Used in voltage-controlled oscillators (VCO), AFC circuits, FM tuners
+
+8. TUNNEL DIODE
+   - Operates via quantum mechanical tunneling
+   - Can exhibit negative resistance at low voltages
+   - Used in oscillators and microwave amplifiers
+
+---
+
+DIODE APPLICATIONS
+-------------------
+
+1. RECTIFICATION (AC to DC conversion)
+   Half-wave: one diode passes only positive half-cycles
+   Full-wave bridge: four diodes arranged to pass both half-cycles as positive DC
+
+2. VOLTAGE REGULATION
+   Zener diodes in shunt (parallel) configuration clamp voltage to Vz:
+   - Simple, low-current regulation circuits
+
+3. VOLTAGE CLAMPING AND CLIPPING
+   Diodes limit signal voltage to a maximum level, protecting sensitive circuitry
+
+4. FREEWHEELING (FLY-BACK) DIODE
+   Placed across inductive loads (motors, relays, solenoids) to suppress voltage
+   spikes when current is interrupted. The stored magnetic energy is safely dissipated
+   rather than causing damage.
+
+5. SIGNAL DEMODULATION
+   AM radio: a diode rectifies the carrier wave to extract the audio envelope
+
+6. OPTICAL APPLICATIONS
+   LEDs for indication and illumination; photodiodes for optical sensing
+
+---
+
+DIODE RATINGS — KEY PARAMETERS
+--------------------------------
+  - V_F (Forward Voltage): voltage drop when conducting (typically 0.6–0.7 V for Si)
+  - I_F (Forward Current): maximum continuous current
+  - V_R (Peak Reverse Voltage / PIV): maximum reverse voltage before breakdown
+  - I_R (Reverse Leakage Current): small current that flows when reverse biased
+  - t_rr (Reverse Recovery Time): time to stop conducting after switching off;
+    critical in high-speed applications
+
+---
+
+BRIDGE RECTIFIER CIRCUIT
+--------------------------
+A full-wave bridge rectifier uses four diodes:
+
+           D1        D3
+    AC+ ---→|---+---→|--- DC+
+              |           |
+             Load        (output)
+              |           |
+    AC− ---→|---+---→|--- DC−
+           D4        D2
+
+During positive half-cycle: D1 and D2 conduct
+During negative half-cycle: D3 and D4 conduct
+Result: pulsating DC at twice the input frequency
+
+A smoothing capacitor across the output reduces voltage ripple.
+
+---
+
+END OF DOCUMENT

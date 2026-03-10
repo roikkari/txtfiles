@@ -1,0 +1,171 @@
+ELECTROMECHANICAL COMPONENTS: RELAYS, SWITCHES, AND CONNECTORS
+===============================================================
+Topic: Components bridging electrical and mechanical worlds
+
+---
+
+INTRODUCTION
+-------------
+Electromechanical components are devices that convert electrical energy into mechanical
+motion (or vice versa) to perform switching, connecting, or sensing functions. Unlike
+purely electronic components, they involve moving physical parts.
+
+Key categories covered here:
+  1. Relays
+  2. Mechanical switches
+  3. Connectors and terminals
+  4. Fuses and circuit breakers
+
+---
+
+1. RELAYS
+----------
+A relay is an electrically operated switch. A small electrical signal (the control
+circuit) activates an electromagnet that physically moves a set of contacts, switching
+a separate, typically higher-power circuit (the load circuit).
+
+HOW A RELAY WORKS:
+  - Control circuit energizes a coil of wire wound around a ferromagnetic core
+  - The resulting magnetic field attracts a movable armature (metal lever)
+  - The armature pushes or pulls a set of electrical contacts
+  - When the coil is de-energized, a spring returns the armature to its original position
+
+RELAY CONTACT TYPES:
+  - NO (Normally Open): contacts are OPEN when relay is not energized; CLOSE when energized
+  - NC (Normally Closed): contacts are CLOSED when relay is not energized; OPEN when energized
+  - COM (Common): the shared terminal, connected to NO or NC depending on state
+  - SPDT (Single Pole Double Throw): one COM, one NO, one NC — most common type
+  - DPDT (Double Pole Double Throw): two independent SPDT sets in one relay package
+
+KEY SPECIFICATIONS:
+  - Coil voltage: voltage needed to energize the relay (common: 5V, 12V, 24V DC)
+  - Coil current: current drawn by the coil
+  - Contact rating: maximum voltage and current the contacts can switch
+  - Switching time: time from coil energization to contacts closing (typically 5–15 ms)
+  - Contact material: often silver alloy; gold for low-current signal switching
+
+PROTECTION — FLYBACK DIODE:
+When the coil is de-energized, the collapsing magnetic field generates a large voltage
+spike (back-EMF). Always place a freewheeling (flyback) diode in reverse across the
+coil to clamp this spike and protect the driving transistor.
+
+RELAY TYPES:
+  - Electromechanical relay (EMR): described above; physical contacts; handles high currents
+  - Solid-state relay (SSR): uses semiconductor switching (triacs, MOSFETs, or optocouplers)
+    — no moving parts; much faster switching; no contact wear; but may have higher on-state
+    voltage drop and heat dissipation requirements
+  - Reed relay: contacts are thin ferromagnetic reeds inside a glass tube; very fast and compact
+  - Contactor: heavy-duty relay for motor and power distribution applications (tens to thousands of amps)
+
+APPLICATIONS:
+  - Isolating low-voltage control circuits from high-voltage load circuits
+  - Automotive electrical systems (starter relay, horn relay)
+  - Industrial process control (PLCs driving motors, heaters, solenoids)
+  - Home automation (turning mains-voltage devices on and off from a microcontroller)
+
+---
+
+2. SWITCHES
+------------
+A mechanical switch is a device that opens or closes an electrical circuit by physical
+movement of a conducting mechanism.
+
+SWITCH TERMINOLOGY:
+  - Pole: number of separate circuits the switch controls simultaneously
+  - Throw: number of positions each pole can connect to
+  - SPST: Single Pole Single Throw — simplest on/off switch
+  - SPDT: Single Pole Double Throw — selects between two circuits
+  - DPST: Double Pole Single Throw — two simultaneous on/off circuits
+  - DPDT: Double Pole Double Throw — two simultaneous SPDT operations
+  - NO/NC: as with relays above
+
+COMMON SWITCH TYPES:
+  - Toggle switch: flipped between positions; used in panels and instruments
+  - Pushbutton (momentary): closed only while pressed; spring-returns to open
+    (or NO pushbutton → Normally Closed pushbutton for emergency stops)
+  - Rocker switch: rocks between ON and OFF; common in consumer electronics
+  - Slide switch: slides between positions; used in PCB-mounted applications
+  - Rotary switch: rotates through multiple positions; used in test equipment, tuners
+  - DIP switch: array of tiny slide switches on a PCB; used for configuration settings
+  - Tact switch: tiny SMT momentary pushbutton; common on PCBs (keyboards, remote controls)
+  - Limit switch / microswitch: activated by mechanical contact with a moving part;
+    used in CNC machines, 3D printers, door interlocks
+  - Reed switch: magnetically actuated; sealed glass tube; used in proximity sensors,
+    security systems, and level sensors
+
+SWITCH RATINGS:
+  - Voltage rating: maximum voltage the switch can interrupt
+  - Current rating: maximum current through the contacts
+  - Endurance: number of switching cycles (mechanical and/or electrical)
+  - IP rating: dust and moisture protection (IP67 = dustproof, immersion resistant)
+
+CONTACT BOUNCE (DEBOUNCING):
+When a switch closes, the contacts physically bounce, creating multiple rapid transitions
+before settling. For mechanical devices (lights, motors) this is irrelevant. For digital
+circuits, bouncing creates false logic transitions.
+
+Debouncing solutions:
+  - Hardware: RC filter + Schmitt trigger
+  - Software: time-delay in firmware after first detected edge
+
+---
+
+3. CONNECTORS AND TERMINALS
+-----------------------------
+Connectors provide removable, reliable electrical connections between cables, PCBs,
+and equipment.
+
+KEY PARAMETERS:
+  - Voltage/current rating per contact
+  - Number of contacts (positions)
+  - Contact pitch: spacing between pins (e.g., 2.54 mm, 1.27 mm, 0.5 mm)
+  - Mating cycles: number of connect/disconnect operations before wear
+  - Contact material: brass or phosphor bronze with gold or tin plating
+
+CONNECTOR FAMILIES:
+  - Pin headers (2.54 mm pitch): standard male/female headers on PCBs; used with Dupont
+    jumper wires in prototyping (Arduino, Raspberry Pi)
+  - JST connectors: small, polarized connectors common in RC aircraft, robots, wearables
+    (JST PH = 2mm pitch, JST XH = 2.5mm pitch)
+  - Molex connectors: used widely in PC power supplies, automotive wiring harnesses
+  - USB connectors: standardized digital and power connections (USB-A, USB-B, USB-C,
+    micro-USB, mini-USB)
+  - D-sub (DB9, DB15, DB25): used in RS-232, VGA, older serial/parallel interfaces
+  - RJ45: 8-pin modular connector for Ethernet
+  - XLR: 3-pin (or more) professional audio connector; balanced line level
+  - SMA / BNC / N-type: RF coaxial connectors for antenna and test equipment
+
+SCREW TERMINALS AND SPRING CLAMPS:
+Used where wires need to be reliably connected without soldering; common in industrial
+control panels, DIN rail equipment, and field wiring. Spring-clamp variants (push-in)
+are increasingly popular for faster installation.
+
+WIRE FERRULES:
+Crimp metal sleeves placed on the end of stranded wire before inserting into a screw
+terminal; prevent wire strands from spreading and ensure reliable contact.
+
+---
+
+4. FUSES AND CIRCUIT BREAKERS
+-------------------------------
+FUSE:
+  - A single-use protective device containing a thin wire that melts when overcurrent
+    flows, breaking the circuit
+  - Types: slow-blow (surge-tolerant), fast-blow (immediate response)
+  - Ratings: current rating (amps), voltage rating, breaking capacity (max fault current)
+  - Common packages: cartridge (5×20 mm, 6.3×32 mm), blade (automotive), SMT
+
+CIRCUIT BREAKER:
+  - Resettable electromechanical device that trips on overcurrent or short circuit
+  - Thermal-magnetic type: bimetallic strip for overload; electromagnet for short circuit
+  - Can be manually reset after the fault is cleared
+  - Used in building distribution panels, machinery, and appliance protection
+
+PTC RESETTABLE FUSE (POLYFUSE):
+  - Polymer PTC thermistor that increases resistance dramatically when heated by fault current
+  - Self-resets when cooled; no replacement needed
+  - Used on USB ports, PCBs, battery packs
+
+---
+
+END OF DOCUMENT

@@ -1,0 +1,162 @@
+TRANSISTORS: BJTs AND MOSFETs
+==============================
+Topic: Bipolar and field-effect transistors — structure, operation, and applications
+
+---
+
+WHAT IS A TRANSISTOR?
+----------------------
+A transistor is a three-terminal semiconductor device that can amplify electrical
+signals or act as an electronically controlled switch. It is the fundamental building
+block of modern electronics; a single microprocessor chip may contain billions of them.
+
+There are two main families:
+  1. BJT (Bipolar Junction Transistor): current-controlled
+  2. FET (Field-Effect Transistor): voltage-controlled
+
+---
+
+BIPOLAR JUNCTION TRANSISTORS (BJT)
+------------------------------------
+A BJT is formed by sandwiching three alternating layers of P-type and N-type
+semiconductor, creating two PN junctions.
+
+Two types:
+  - NPN: N–P–N sandwich; current flows from collector to emitter
+  - PNP: P–N–P sandwich; current flows from emitter to collector
+
+Terminals:
+  - Base (B): control terminal; a small base current controls a larger collector current
+  - Collector (C): main current output (NPN)
+  - Emitter (E): common reference terminal; has the arrow in the schematic symbol
+
+OPERATING PRINCIPLE (NPN):
+  - Forward-bias the base-emitter junction (V_BE ≈ 0.6–0.7 V for silicon)
+  - A small base current (I_B) triggers a much larger collector current (I_C)
+  - The ratio is called current gain (hFE or β):
+        I_C = β × I_B     (β typically 20–500)
+
+BJT OPERATING REGIONS:
+  - Cutoff: V_BE < 0.6 V; transistor is OFF; I_C ≈ 0
+  - Active (linear): transistor amplifies; I_C = β × I_B
+  - Saturation: transistor fully ON; V_CE ≈ 0.2 V (switch is closed)
+
+BJT AS SWITCH:
+  - OFF (cutoff): no base current → circuit is open
+  - ON (saturation): sufficient base current → circuit is closed
+  Used to drive relays, motors, LEDs from logic-level signals
+
+BJT AS AMPLIFIER:
+  - Input signal applied to base; amplified version appears at collector
+  - Common configurations: common-emitter (most gain), common-base, common-collector
+  - The common-emitter configuration provides both voltage and current gain
+
+Common BJT examples:
+  2N3904 (NPN, general purpose), 2N3906 (PNP), BC337 (NPN, medium current),
+  TIP31C (NPN power transistor), TIP32C (PNP power transistor)
+
+---
+
+FIELD-EFFECT TRANSISTORS (FET)
+--------------------------------
+A FET is a voltage-controlled device. The gate terminal draws virtually no current;
+instead, the electric field from the gate voltage controls the channel conductivity.
+
+Main types:
+  - JFET (Junction FET): voltage on gate reverse-biases a PN junction to pinch channel
+  - MOSFET (Metal-Oxide-Semiconductor FET): most common in modern electronics
+
+MOSFET STRUCTURE:
+  - Gate, Drain, Source (analogous to Base, Collector, Emitter)
+  - Gate is insulated from the channel by a thin oxide layer — draws zero DC gate current
+  - This insulation makes MOSFETs ideal for logic circuits (low power consumption)
+
+Enhancement-mode MOSFET (most common):
+  - N-channel: apply positive voltage to gate relative to source → channel forms → current flows
+  - P-channel: apply negative voltage to gate → channel forms → current flows
+  - Off by default; gate voltage "enhances" or creates the channel
+
+Depletion-mode MOSFET:
+  - On by default; gate voltage reduces (depletes) the channel
+
+MOSFET KEY PARAMETERS:
+  - V_GS(th) — Gate-source threshold voltage: minimum V_GS to turn device on
+  - R_DS(on) — On-state resistance: affects efficiency in power applications
+  - I_D — Maximum drain current
+  - V_DS — Maximum drain-source voltage
+
+MOSFET AS SWITCH:
+  - Logic-level MOSFET: can be driven directly from 3.3V or 5V microcontrollers
+  - Power MOSFET: switches large currents (amps to hundreds of amps)
+  - Used in motor drivers, SMPS, battery management, inverters
+
+CMOS (Complementary MOS):
+  - Pairs an N-channel and P-channel MOSFET
+  - When one is ON, the other is OFF — almost no static power consumption
+  - Standard technology for digital logic: microprocessors, FPGAs, memory chips
+
+---
+
+COMPARISON: BJT vs MOSFET
+---------------------------
+Feature                | BJT                   | MOSFET
+-----------------------|-----------------------|-----------------------------
+Control mechanism      | Current (base current)| Voltage (gate voltage)
+Input impedance        | Low (draws I_B)       | Very high (insulated gate)
+Speed                  | Moderate              | Very fast (especially CMOS)
+On-state power loss    | V_CE × I_C (higher)   | I²× R_DS(on) (can be lower)
+Drive complexity       | Simple               | Needs gate driver at high freq
+Power applications     | Yes (bipolar)         | Yes (preferred for SMPS)
+Analog amplification   | Excellent             | Good
+Digital logic          | Used in older tech    | Dominant (CMOS)
+
+---
+
+IGBT (INSULATED GATE BIPOLAR TRANSISTOR)
+-----------------------------------------
+A hybrid device combining the easy voltage-drive of a MOSFET gate with the high-current
+handling of a BJT output.
+  - Gate driven like a MOSFET (voltage-controlled)
+  - Collector-emitter output like a BJT
+  - Used in high-power inverters, motor drives, EV powertrains, welders
+  - Suited for voltages above ~600V and currents up to thousands of amperes
+
+---
+
+TRANSISTOR AS SIGNAL AMPLIFIER — EXAMPLE
+------------------------------------------
+Common-emitter NPN amplifier:
+
+    V_CC (e.g., 12V)
+       |
+      [R_C]  (collector resistor, e.g., 2.2 kΩ)
+       |
+      [C]    ← output (V_out)
+       |
+    [Transistor NPN]
+       |
+      [R_E]  (emitter resistor, e.g., 470 Ω)
+       |
+      GND
+
+Small AC signal at base is amplified and appears inverted at collector.
+DC biasing via R1/R2 voltage divider sets the operating (quiescent) point.
+
+Voltage gain ≈ R_C / R_E (approximately, before bypassing R_E with capacitor)
+
+---
+
+PRACTICAL NOTES
+----------------
+  - Always check transistor polarity (NPN vs PNP) and pin layout (often E–B–C or
+    B–C–E depending on package; always verify with the datasheet)
+  - Transistors can be damaged by excessive current, voltage, or temperature
+  - Add a base resistor when driving a BJT from a logic output to limit I_B
+  - Add a gate resistor when driving a MOSFET from a fast digital signal to prevent
+    oscillation and manage EMI
+  - For inductive loads (motors, relays), add a freewheeling diode to protect the
+    transistor from kickback voltage
+
+---
+
+END OF DOCUMENT

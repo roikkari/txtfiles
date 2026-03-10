@@ -1,0 +1,170 @@
+CAPACITORS: TYPES, PROPERTIES, AND APPLICATIONS
+================================================
+Topic: Everything you need to know about capacitors
+
+---
+
+WHAT IS A CAPACITOR?
+---------------------
+A capacitor is a two-terminal passive component that stores electrical energy in
+the form of an electric field. At its simplest, it consists of two conductive plates
+separated by an insulating material called a dielectric.
+
+When a voltage is applied across its terminals, opposite electric charges accumulate
+on the two plates, creating an electric field across the dielectric. This stored
+charge can later be released as current.
+
+Key formula for stored charge:
+    Q = C × V     (Q in Coulombs, C in Farads, V in Volts)
+
+Energy stored in a capacitor:
+    E = ½ × C × V²    (Energy in Joules)
+
+Current through a capacitor:
+    I = C × dV/dt
+
+This final equation is crucial: a capacitor only conducts current when the voltage
+across it is changing. For a steady DC voltage, no current flows — the capacitor
+acts as an open circuit.
+
+---
+
+CAPACITANCE AND PHYSICAL FACTORS
+----------------------------------
+The capacitance of a parallel-plate capacitor is determined by:
+
+    C = ε × A / d
+
+Where:
+  - ε  = permittivity of the dielectric material
+  - A  = area of the overlapping plates
+  - d  = distance (gap) between the plates
+
+Increasing plate area or using a high-permittivity dielectric increases capacitance.
+Decreasing the gap also increases capacitance (but reduces voltage rating).
+
+---
+
+TYPES OF CAPACITORS
+--------------------
+
+1. CERAMIC CAPACITORS
+   - Made from ceramic dielectric material (e.g., barium titanate)
+   - Available in very small values (pF to µF range)
+   - Non-polarized — can be installed in any direction
+   - Excellent for high-frequency applications (decoupling, bypass)
+   - Common classes: Class I (stable, low capacitance), Class II (higher capacitance,
+     value varies with temperature and voltage)
+   - SMT package designation: 0402, 0603, 0805, etc.
+
+2. ELECTROLYTIC CAPACITORS (ALUMINUM)
+   - Use a liquid electrolyte as one "plate" and an oxide layer as the dielectric
+   - Very high capacitance (µF to mF range)
+   - POLARIZED: positive lead must connect to higher voltage; reversing polarity can
+     cause the capacitor to vent gas or explode
+   - Commonly used in power supply filtering, audio amplifiers
+   - Limited temperature and frequency range compared to ceramic types
+   - Manufacturers: Nichicon, Rubycon, Panasonic, United Chemi-Con
+
+3. TANTALUM CAPACITORS
+   - Higher quality than aluminum electrolytic; more stable and compact
+   - Made from tantalum pentoxide dielectric
+   - POLARIZED — and more sensitive to reverse voltage than aluminum types
+   - Used in portable electronics, medical devices, military applications
+   - More expensive than aluminum electrolytic
+
+4. FILM CAPACITORS (POLYESTER, POLYPROPYLENE, POLYCARBONATE)
+   - Use thin plastic film as the dielectric
+   - Non-polarized; stable over temperature
+   - Low ESR (equivalent series resistance), good for precision timing circuits
+   - Polyester (Mylar): general purpose
+   - Polypropylene: audio, power factor correction, RF
+   - Available in both through-hole and SMT packages
+
+5. MICA CAPACITORS
+   - Use mica mineral as dielectric
+   - Very high precision (tight tolerances, ±1%)
+   - Excellent stability; low loss at high frequencies
+   - Expensive; used in RF circuits, laboratory instruments
+
+6. SUPERCAPACITORS (ULTRACAPACITORS / EDLC)
+   - Extremely high capacitance (Farads, not microfarads)
+   - Store energy at the electrode-electrolyte interface (electrochemical double layer)
+   - Used for energy storage, backup power, regenerative braking in EVs
+   - Not suitable for AC filtering due to high ESR; lower voltage ratings
+
+---
+
+KEY PARAMETERS WHEN SELECTING CAPACITORS
+------------------------------------------
+1. Capacitance value (F, µF, nF, pF)
+2. Voltage rating: maximum working voltage (WVDC); always choose with margin
+3. Tolerance: how close actual capacitance is to the stated value (e.g., ±10%, ±20%)
+4. Temperature coefficient: change in capacitance with temperature
+5. ESR (Equivalent Series Resistance): important for switching power supplies and filters
+6. ESL (Equivalent Series Inductance): affects performance at high frequencies
+7. Dielectric absorption: "memory" effect where capacitor doesn't fully discharge
+8. Operating temperature range
+
+---
+
+POLARITY AND SAFETY
+--------------------
+Always check polarity before installing electrolytic or tantalum capacitors.
+  - The negative lead of an electrolytic capacitor is marked with a stripe
+  - Tantalum capacitors mark the POSITIVE lead
+  - Reverse polarity can cause immediate or delayed failure, often with leakage or rupture
+
+Replace failed capacitors with a unit of:
+  - Same or higher voltage rating
+  - Same capacitance value
+  - Same or better quality class (e.g., Class X or Y for mains-rated types)
+
+---
+
+CIRCUIT APPLICATIONS
+---------------------
+
+1. POWER SUPPLY FILTERING / DECOUPLING
+   Large electrolytic capacitors smooth the output of rectifiers by charging during
+   voltage peaks and discharging during troughs.
+   Small ceramic capacitors placed near ICs suppress high-frequency switching noise.
+
+2. COUPLING (AC COUPLING)
+   A series capacitor blocks DC while allowing AC signals to pass between stages.
+   Essential in audio amplifiers to isolate stages without DC offsets.
+
+3. RC TIMING CIRCUITS
+   Paired with a resistor, a capacitor determines timing delays and oscillation frequencies:
+       τ = R × C (time constant in seconds)
+   Used in 555-timer circuits, clock generators, debounce filters.
+
+4. LC RESONANT CIRCUITS (TUNING)
+   Paired with an inductor, a capacitor resonates at a specific frequency:
+       f = 1 / (2π × √(LC))
+   Used in radio receivers, transmitters, and bandpass filters.
+
+5. ENERGY STORAGE / FLASH CIRCUITS
+   Camera flash units charge a large capacitor over several seconds, then discharge
+   it almost instantaneously through a xenon tube.
+
+6. MOTOR START/RUN CAPACITORS
+   Single-phase AC motors use capacitors to create a phase shift that enables startup
+   and improves running efficiency.
+
+---
+
+CAPACITOR CHARGE / DISCHARGE CURVES
+--------------------------------------
+Charging (capacitor in series with R, connected to voltage source Vs):
+    V(t) = Vs × (1 - e^(-t/RC))
+
+Discharging (through R from initial voltage V0):
+    V(t) = V0 × e^(-t/RC)
+
+After 1 time constant (τ = RC): ~63.2% charged / ~36.8% remaining
+After 5 time constants: capacitor is considered fully charged or discharged (~99%)
+
+---
+
+END OF DOCUMENT

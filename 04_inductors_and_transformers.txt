@@ -1,0 +1,175 @@
+INDUCTORS AND TRANSFORMERS
+===========================
+Topic: Magnetic energy storage, inductance, cores, and transformer principles
+
+---
+
+WHAT IS AN INDUCTOR?
+---------------------
+An inductor is a passive two-terminal electrical component that stores energy in a
+magnetic field when current flows through it. In its simplest form, it is a coil of
+insulated wire — sometimes wound around a magnetic core material.
+
+The relationship between voltage, inductance (L), and rate of change of current:
+    V = L × dI/dt
+
+This equation reveals the inductor's key property: it OPPOSES changes in current.
+  - If current tries to increase suddenly, the inductor generates a voltage that
+    resists the increase.
+  - If current tries to decrease suddenly, the inductor generates a voltage that
+    tries to keep it flowing.
+
+This characteristic is called self-inductance and is the basis for all inductor
+applications.
+
+Energy stored in an inductor:
+    E = ½ × L × I²   (Energy in Joules, L in Henries, I in Amperes)
+
+---
+
+INDUCTANCE AND PHYSICAL FACTORS
+---------------------------------
+The inductance of a coil depends on:
+  - Number of turns (N): L ∝ N² — doubling turns quadruples inductance
+  - Core material (permeability µ): iron cores give far more inductance than air
+  - Cross-sectional area of the core (A): larger area = higher inductance
+  - Length of the coil (l): longer coil = less inductance
+
+Formula for a simple toroidal inductor:
+    L = µ × N² × A / l
+
+---
+
+CORE MATERIALS
+--------------
+  - Air core: no magnetic saturation; used at very high frequencies (RF)
+  - Ferrite core: ceramic-like magnetic material; excellent at medium-to-high
+    frequencies; very low core losses
+  - Powdered iron: higher saturation than ferrite; used in switching power supplies
+  - Laminated iron/steel: used at low frequencies (mains frequency: 50/60 Hz);
+    found in large power transformers and motor chokes
+
+Core saturation: if current exceeds a limit, the core saturates and inductance drops
+dramatically. Always check the saturation current rating for power inductors.
+
+---
+
+TYPES OF INDUCTORS
+-------------------
+
+1. AIR-CORE INDUCTORS
+   - Coil with no magnetic material; very stable inductance
+   - Low inductance values; used in VHF/UHF RF circuits
+   - No saturation; highly linear
+
+2. FERRITE-CORE INDUCTORS
+   - High inductance for compact size
+   - Good for high-frequency switching (SMPS, RF chokes)
+   - Available as toroidal, drum/bobbin, and pot-core shapes
+
+3. TOROIDAL INDUCTORS
+   - Donut-shaped core; the magnetic field is largely contained within the core
+   - Low electromagnetic interference (EMI) emission
+   - Widely used in audio equipment, power supplies
+
+4. SHIELDED CHIP INDUCTORS (SMT)
+   - Extremely small; used on PCBs in smartphones, wearables
+   - Shielded construction reduces coupling to adjacent components
+
+5. HIGH-CURRENT POWER INDUCTORS
+   - Designed for high DC current in SMPS (switched-mode power supplies)
+   - Used in solar inverters, HVAC drives, EV battery converters
+   - Single-turn or multi-turn heavy-gauge wire; low DCR (DC resistance)
+
+6. FERRITE BEADS
+   - Technically a lossy inductor at high frequencies
+   - Used to suppress high-frequency noise on power and signal lines
+   - Common on USB cables, monitor cables, and charger cables
+
+---
+
+IMPEDANCE VERSUS FREQUENCY
+---------------------------
+Inductor impedance: Z_L = 2π × f × L
+
+Unlike resistors (constant impedance) and capacitors (impedance decreases with
+frequency), an inductor's impedance INCREASES with frequency.
+
+This means:
+  - Low-frequency signals pass through an inductor with little opposition
+  - High-frequency signals are blocked
+
+This makes inductors natural low-pass filters and high-frequency chokes.
+
+---
+
+LC CIRCUITS AND RESONANCE
+--------------------------
+When an inductor and capacitor are connected together, they exchange energy back and
+forth between magnetic and electric fields, creating oscillation.
+
+The resonant frequency is:
+    f₀ = 1 / (2π × √(L × C))
+
+At resonance, the circuit has minimum impedance (series LC) or maximum impedance
+(parallel LC). LC resonant circuits are used in:
+  - Radio tuners (selecting a broadcast frequency)
+  - Bandpass and bandstop filters
+  - Oscillators and signal generators
+
+---
+
+TRANSFORMERS
+------------
+A transformer is essentially two inductors sharing a common magnetic core. An
+alternating current in the primary winding creates a changing magnetic flux in the
+core, which induces a voltage in the secondary winding.
+
+The turns ratio determines the voltage transformation:
+    Vs / Vp = Ns / Np
+
+Where:
+  - Vs = secondary voltage
+  - Vp = primary voltage
+  - Ns = secondary turns
+  - Np = primary turns
+
+Types of transformers:
+  - Step-up: secondary has more turns; increases voltage (e.g., transmission lines)
+  - Step-down: secondary has fewer turns; decreases voltage (e.g., wall adapters)
+  - Isolation transformer: same turns ratio (1:1); provides galvanic isolation for safety
+
+Real transformers have losses due to:
+  1. Resistive losses (copper losses): I²R heating in winding resistance
+  2. Core losses: eddy current and hysteresis losses in the core material
+  3. Leakage inductance: magnetic flux that doesn't couple both windings
+
+---
+
+COMMON APPLICATIONS OF INDUCTORS
+-----------------------------------
+  Application                  | Role of Inductor
+  -----------------------------|-------------------------------------------
+  Switching power supply (SMPS)| Stores and transfers energy each cycle
+  EMI filter / line choke      | Blocks high-frequency switching noise
+  Radio receiver (RF stage)    | Tunes to specific broadcast frequency
+  Audio crossover network      | Routes low frequencies to woofer
+  DC-DC converter (buck/boost) | Smooths current in output stage
+  Inductive proximity sensor   | Changes inductance in response to metal
+  Wireless charging (Qi)       | Transfers energy via mutual inductance
+
+---
+
+INDUCTOR MARKINGS
+------------------
+Unlike resistors, small inductors often carry no markings at all. Larger inductors
+may be labeled with inductance value (in µH or mH) and current rating. Toroidal
+cores are sometimes color-coded to indicate core material permeability.
+
+If an inductor appears unmarked, very little is likely to have gone wrong with it
+unless it has been exposed to excessive current causing burn-out or a damaged
+solder joint.
+
+---
+
+END OF DOCUMENT

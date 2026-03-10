@@ -1,0 +1,192 @@
+RC AND LC FILTER CIRCUITS: A PRACTICAL REFERENCE
+=================================================
+Topic: Passive filters built from resistors, capacitors, and inductors
+
+---
+
+INTRODUCTION TO FILTERS
+------------------------
+A filter is a circuit that selectively passes certain frequencies while attenuating
+others. Filters are used in audio systems, radio communications, power supplies,
+signal processing, and countless other applications.
+
+Passive filters are built entirely from passive components (R, L, C) and require no
+power supply. They are simple, reliable, and cost-effective.
+
+Frequency response is described by four basic filter types:
+  - Low-pass filter (LPF): passes low frequencies; attenuates high frequencies
+  - High-pass filter (HPF): passes high frequencies; attenuates low frequencies
+  - Band-pass filter (BPF): passes a range of frequencies; attenuates above and below
+  - Band-stop (notch) filter: attenuates a specific band; passes frequencies outside it
+
+The frequency boundary is called the cutoff frequency (f_c).
+At f_c, the signal amplitude is reduced to 1/√2 ≈ 0.707 of its passband value
+(equivalent to −3 dB power reduction).
+
+---
+
+RC FILTERS
+-----------
+RC filters use a resistor and capacitor. They are first-order filters with a slope of
+−20 dB per decade (6 dB per octave) in the stopband.
+
+RC LOW-PASS FILTER
+~~~~~~~~~~~~~~~~~~
+Circuit: Input → [R] → Output ; Capacitor from output to GND
+
+Transfer function: H(f) = 1 / √(1 + (f/f_c)²)
+
+Cutoff frequency: f_c = 1 / (2π × R × C)
+
+Behavior:
+  - Below f_c: capacitor has high impedance → little voltage drop across it → passes signal
+  - Above f_c: capacitor has low impedance → shorts signal to ground → attenuates signal
+
+Example: R = 10 kΩ, C = 10 nF → f_c = 1 / (2π × 10,000 × 10×10⁻⁹) ≈ 1.59 kHz
+
+Applications: audio tone control, anti-aliasing before ADC, smoothing noise
+
+RC HIGH-PASS FILTER
+~~~~~~~~~~~~~~~~~~~
+Circuit: Input → [C] → Output ; Resistor from output to GND
+
+Cutoff frequency: f_c = 1 / (2π × R × C) (same formula)
+
+Behavior:
+  - Below f_c: capacitor blocks low-frequency signal
+  - Above f_c: capacitor passes signal; resistor to GND has little effect
+
+Applications: blocking DC offset, audio coupling between stages, differentiator circuits
+
+RC TIME CONSTANT
+~~~~~~~~~~~~~~~~
+τ = R × C (seconds)
+
+The time constant describes how quickly a capacitor charges or discharges through R.
+It is related to cutoff frequency by:
+    f_c = 1 / (2πτ)
+
+---
+
+RL FILTERS
+-----------
+RL filters use a resistor and inductor. Less common than RC in signal electronics
+because inductors are bulkier and more expensive.
+
+RL LOW-PASS FILTER
+~~~~~~~~~~~~~~~~~~
+Circuit: Input → [L] → Output ; Resistor from output to GND
+Cutoff frequency: f_c = R / (2π × L)
+
+RL HIGH-PASS FILTER
+~~~~~~~~~~~~~~~~~~~
+Circuit: Input → [R] → Output ; Inductor from output to GND
+Cutoff frequency: f_c = R / (2π × L)
+
+---
+
+LC FILTERS
+-----------
+LC filters use an inductor and capacitor (no resistor in ideal case). Because they
+have no resistive element, ideal LC filters dissipate no energy — they are reactive
+networks.
+
+LC filters are second-order circuits, producing a steeper roll-off:
+  −40 dB per decade (12 dB per octave) in the stopband.
+
+LC LOW-PASS FILTER
+~~~~~~~~~~~~~~~~~~
+Circuit: Input → [L] → Output ; Capacitor from output to GND
+
+Cutoff frequency: f_c = 1 / (2π × √(LC))
+
+This is also the natural resonant frequency of the LC pair. At exactly this frequency
+there is a resonance peak (in a lossless circuit, the peak is infinite). In practice,
+winding resistance damps the peak.
+
+LC HIGH-PASS FILTER
+~~~~~~~~~~~~~~~~~~~
+Circuit: Input → [C] → Output ; Inductor from output to GND
+
+Same resonant frequency formula.
+
+LC BAND-PASS FILTER
+~~~~~~~~~~~~~~~~~~~
+Series LC: inductor and capacitor in series with the load. At resonance, series
+impedance is minimum → maximum current to load → passband.
+
+Parallel (tank) LC: inductor and capacitor in parallel. At resonance, parallel
+impedance is maximum → maximum voltage at node → passband.
+
+Resonant frequency: f₀ = 1 / (2π × √(LC))
+
+Q factor (quality factor):
+  - Describes the sharpness of the resonance peak
+  - Higher Q = narrower, sharper pass-band
+  - Q = f₀ / BW    (where BW is the 3 dB bandwidth)
+
+Applications: tuning circuits in AM/FM radios, IF stages, channel filters in
+telecoms, antenna matching networks
+
+---
+
+MULTI-STAGE AND HIGHER-ORDER FILTERS
+--------------------------------------
+To achieve steeper roll-off, multiple filter stages are cascaded.
+Each additional stage adds 20 dB/decade.
+
+Filter orders:
+  - 1st order (RC or RL): −20 dB/decade
+  - 2nd order (LC or two RC stages): −40 dB/decade
+  - 3rd order: −60 dB/decade
+  etc.
+
+Named filter designs optimize for specific characteristics:
+  - Butterworth: maximally flat passband; gradual roll-off
+  - Chebyshev: steeper roll-off; ripple in passband
+  - Bessel: linear phase response (best for pulse/waveform fidelity)
+  - Elliptic (Cauer): steepest roll-off; ripple in both pass and stopband
+
+---
+
+PRACTICAL FILTER DESIGN EXAMPLES
+----------------------------------
+
+AUDIO CROSSOVER (2-way loudspeaker)
+  Goal: send low frequencies to woofer, high frequencies to tweeter
+  Crossover frequency: typically 2–5 kHz
+
+  High-pass to tweeter:  Capacitor in series with tweeter
+  Low-pass to woofer:    Inductor in series with woofer
+
+  For 3 kHz crossover:
+    C (tweeter) = 1 / (2π × 8 Ω × 3000 Hz) ≈ 6.6 µF
+    L (woofer)  = 8 Ω / (2π × 3000 Hz)      ≈ 0.42 mH
+
+MAINS EMI FILTER
+  LC filter on the mains input of a power supply to suppress conducted EMI:
+  - Common-mode choke (coupled inductor) to block common-mode noise
+  - X-capacitors across line-to-line to suppress differential noise
+  - Y-capacitors from line to earth ground to shunt common-mode noise
+
+---
+
+DECIBEL (dB) QUICK REFERENCE
+------------------------------
+dB is a logarithmic unit for expressing power ratios or voltage ratios:
+
+  Power: dB = 10 × log₁₀(P_out / P_in)
+  Voltage: dB = 20 × log₁₀(V_out / V_in)
+
+Key values:
+  0 dB   = unity gain (output = input)
+  −3 dB  = 0.707× voltage; half power (cutoff frequency point)
+  −6 dB  = 0.5× voltage
+  −20 dB = 0.1× voltage (one decade of attenuation per filter order per decade)
+  −40 dB = 0.01× voltage
+  +6 dB  = 2× voltage (doubling)
+  +20 dB = 10× voltage
+
+---
+
+END OF DOCUMENT

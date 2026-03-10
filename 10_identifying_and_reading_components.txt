@@ -1,0 +1,196 @@
+IDENTIFYING AND READING ELECTRICAL COMPONENTS
+==============================================
+Topic: How to read component markings, identify packages, and use datasheets
+
+---
+
+INTRODUCTION
+-------------
+Being able to identify unknown components on a PCB or from a parts bin is an essential
+skill for electronics engineers, repair technicians, and hobbyists. This guide covers
+how to read markings, identify packages, use a multimeter, and navigate datasheets.
+
+---
+
+RESISTOR IDENTIFICATION
+------------------------
+
+THROUGH-HOLE RESISTORS — COLOR BANDS
+Most axial through-hole resistors are marked with 4 or 5 colored bands.
+
+4-Band code: [Band1][Band2] × [Multiplier] ± [Tolerance]
+5-Band code: [Band1][Band2][Band3] × [Multiplier] ± [Tolerance]
+
+The tolerance band is separated from the rest by a larger gap.
+
+Color → Number: Black=0, Brown=1, Red=2, Orange=3, Yellow=4, Green=5,
+                Blue=6, Violet=7, Grey=8, White=9
+Multiplier: Gold=×0.1, Silver=×0.01
+Tolerance: Brown=±1%, Red=±2%, Gold=±5%, Silver=±10%
+
+Example (4-band, read left to right):
+  Yellow (4) – Violet (7) – Red (×100) – Gold (±5%)
+  = 47 × 100 = 4,700 Ω = 4.7 kΩ ±5%
+
+SMT RESISTORS — NUMERIC CODE
+Surface-mount resistors are too small for color bands. They use printed numeric codes.
+
+3-digit code: first two digits = significant figures, third digit = multiplier
+  Example: "472" = 47 × 10² = 4,700 Ω = 4.7 kΩ
+  Example: "100" = 10 × 10⁰ = 10 Ω
+
+4-digit code: first three digits = significant figures, fourth digit = multiplier
+  Example: "4702" = 470 × 10² = 47,000 Ω = 47 kΩ
+
+EIA-96 code (used for ±1% precision SMT resistors):
+  Two digits = code from EIA-96 table, Letter = multiplier
+  Example: "01C" = value 100 × 10² = 10,000 Ω = 10 kΩ
+
+---
+
+CAPACITOR IDENTIFICATION
+--------------------------
+
+THROUGH-HOLE LARGE CAPACITORS (ELECTROLYTIC):
+  - Value printed directly: e.g., "100 µF 25V" (capacitance and voltage rating)
+  - Polarity: negative lead marked with stripe; shorter lead is negative
+  - Also marked with operating temperature range and sometimes ESR
+
+THROUGH-HOLE SMALL CAPACITORS:
+  Many small ceramic, polyester, and mica capacitors use a 3-digit code similar to
+  resistors, giving capacitance in picofarads (pF):
+
+  3-digit code: first two digits = significant figures, third = multiplier (×10ⁿ pF)
+  Example: "104" = 10 × 10⁴ pF = 100,000 pF = 100 nF = 0.1 µF
+  Example: "472" = 47 × 10² pF = 4,700 pF = 4.7 nF
+  Example: "221" = 22 × 10¹ pF = 220 pF
+
+  Single or double digit codes give direct pF values:
+  "47" = 47 pF
+
+  Letter codes for tolerance:
+    J = ±5%, K = ±10%, M = ±20%, Z = +80%/−20%
+
+  Voltage code (letter after value):
+    J = 6.3V, K = 10V, L = 16V, M = 20V, N = 25V, P = 35V, Q = 40V,
+    R = 50V, S = 63V, T = 100V
+
+SMT CAPACITORS:
+  Usually have no marking — identified by their circuit board position and BOM (Bill
+  of Materials). Package size (e.g., 0402, 0603) limits the range of possible values.
+
+---
+
+INDUCTOR IDENTIFICATION
+------------------------
+  - Larger inductors: value often printed directly (e.g., "100 µH", "2.2 mH")
+  - Small inductors: sometimes use a 4-band color code similar to resistors, where
+    the value is given in µH (microhenries)
+  - SMT chip inductors: often have a printed code (e.g., "R47" = 0.47 µH,
+    "4R7" = 4.7 µH, "100" = 10 µH)
+  - Many small ferrite beads and inductors are unmarked
+
+---
+
+SEMICONDUCTOR IDENTIFICATION
+------------------------------
+
+DIODES (through-hole):
+  - Usually marked with part number (e.g., 1N4148, 1N4007)
+  - Cathode (−) is always the end with the stripe/band
+  - Zener diodes look identical to rectifier diodes externally; check the part number
+
+TRANSISTORS (through-hole):
+  - Part number printed on the body (e.g., BC547, 2N3904, TIP31)
+  - Pin assignments VARY by manufacturer and package — ALWAYS check the datasheet
+  - Common TO-92 pin layout for BC547 (flat face forward): EBC (emitter–base–collector)
+  - Common TO-92 pin layout for 2N3904: EBC
+
+TRANSISTORS (SMT, SOT-23):
+  - Typically marked with a 2–3 character code that does NOT match the full part number
+  - Use a marking code lookup tool or cross-reference table (e.g., SMD codebook)
+
+INTEGRATED CIRCUITS:
+  - Part number printed on top (e.g., LM555CN, LM741, ATmega328P)
+  - Pin 1 is identified by: a dot, notch, or bevel at one end; pin count goes
+    counterclockwise when the notch is at the top
+
+---
+
+USING A MULTIMETER FOR COMPONENT TESTING
+------------------------------------------
+
+RESISTORS:
+  - Set multimeter to Ω (resistance) mode
+  - Place probes across the resistor leads
+  - Note: In-circuit measurement will be affected by parallel paths; remove from circuit
+    for accurate reading if possible
+
+CAPACITORS:
+  - Many multimeters have a capacitance mode (Cx or F symbol)
+  - Discharge the capacitor first! (short leads together briefly)
+  - Measure across the leads; value should be close to marked value
+  - Rough check for electrolytic: resistance mode will show a momentary deflection
+    as capacitor charges, then go to open circuit (high resistance)
+
+DIODES:
+  - Use diode test mode (symbol: ▷|)
+  - Forward direction (+ probe to anode, − probe to cathode): shows ~0.6–0.7 V (silicon)
+  - Reverse direction: shows OL (overload) or very high value — correct behavior
+  - Schottky: ~0.2–0.4 V in forward direction
+  - LED: ~1.8–3.5 V forward; may glow faintly during test
+
+TRANSISTORS:
+  - Use diode test mode; treat BJT as two diodes
+  - NPN: B→C and B→E show ~0.6V forward; all others should be OL
+  - Many meters have a dedicated hFE (beta) test socket
+
+INDUCTORS:
+  - Measure DC resistance (should be very low, a few ohms at most)
+  - No standard way to measure inductance without an LCR meter
+
+---
+
+READING A DATASHEET
+--------------------
+A datasheet is the official technical document for a component. Key sections to find:
+
+  1. ABSOLUTE MAXIMUM RATINGS
+     Values that must NEVER be exceeded or the component will be destroyed.
+     Include: max voltage, max current, max power dissipation, temperature range.
+     ALWAYS design with margin; never operate at absolute maximum.
+
+  2. ELECTRICAL CHARACTERISTICS
+     Typical and guaranteed performance values at specified conditions.
+     For transistors: hFE (gain), V_CE(sat), V_BE
+     For op-amps: input offset voltage, gain-bandwidth product, slew rate
+     For voltage regulators: dropout voltage, line/load regulation
+
+  3. PINOUT DIAGRAM
+     Shows which pin is which. Essential before connecting any IC.
+
+  4. APPLICATION CIRCUITS / TYPICAL APPLICATION
+     Manufacturer-recommended circuit configurations with component values.
+     Often the fastest starting point for your own design.
+
+  5. PACKAGE DIMENSIONS
+     Physical dimensions for PCB footprint design.
+
+  6. ORDERING INFORMATION
+     Part number suffixes specifying package, temperature grade, etc.
+     Example: LM7805CT = LM7805, plastic TO-220 package, standard temp
+
+---
+
+COMPONENT STORAGE AND ORGANIZATION TIPS
+-----------------------------------------
+  - Use labeled compartment boxes for discrete components (resistors by value)
+  - SMT components: store in original tape/reel or anti-static bags with labels
+  - Electrolytic capacitors: store away from heat; check for bulged tops (sign of failure)
+  - Semiconductors: store in anti-static trays or foam; some are sensitive to static (ESD)
+  - Mark unknown components immediately after identifying them — memory is unreliable!
+  - Keep a parts database (spreadsheet or specialized software) for larger collections
+
+---
+
+END OF DOCUMENT
